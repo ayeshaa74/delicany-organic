@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Delicacy Organic - Replica (Interactive Demo)</title>
+
+  <!-- Google Fonts (as before) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    /* ---- kept styling same as your original file, minimal necessary adjustments for interactivity ---- */
+    :root{--green:#23b14d;--dark:#121212;--muted:#7b8a86;--accent:#ff7a00;--card-bg:#ffffff;--soft:#f6f8f6;--radius:14px;--shadow: 0 6px 20px rgba(16,24,40,0.08)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Roboto',system-ui,Arial;color:var(--dark);background:#fff;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+
+    /* Header */
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;background:#fff;box-shadow:var(--shadow);position:sticky;top:0;z-index:99}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:44px}
+    .search{flex:1;margin:0 24px;display:flex;align-items:center}
+    .search input{width:100%;padding:12px 16px;border-radius:999px;border:1px solid #e6ece7}
+    .actions{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer}
+
+    /* Cart button (functional) - visually similar to original */
+    .cart-btn{background:var(--accent);color:#fff;padding:8px 12px;border-radius:10px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px}
+    .cart-count{background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:999px;font-weight:700}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 520px;gap:36px;padding:36px 48px;align-items:center}
+    .hero-card{background:linear-gradient(180deg,#fff 60%,#f7fff8 100%);padding:36px;border-radius:20px}
+    .kicker{display:inline-block;padding:6px 12px;background:rgba(35,177,77,0.08);color:var(--green);border-radius:999px;font-weight:600;font-size:13px}
+    h1{font-family:'Poppins',sans-serif;font-size:44px;margin:18px 0;line-height:1.05}
+    .hero-cta{display:flex;gap:12px;align-items:center;margin-top:18px}
+    .hero-cta .primary{background:var(--green);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+    .hero-cta .ghost{background:transparent;border:2px solid #e6ece7;padding:10px 16px;border-radius:999px;cursor:pointer}
+
+    .hero-image{display:flex;justify-content:center}
+    .hero-image img{width:100%;max-width:420px;border-radius:18px;box-shadow:var(--shadow);}
+
+    /* features */
+    .features{display:flex;gap:18px;padding:18px 48px}
+    .feature{flex:1;background:var(--soft);padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center}
+
+    /* categories (we keep same style but make layout stable) */
+    .section{padding:36px 48px}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .cats{display:flex;flex-wrap:nowrap;justify-content:center;gap:20px;overflow-x:auto;padding-bottom:10px}.cat{width:220px;height:180px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfffb);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:8px;transition:.3s}.cat:hover{transform:translateY(-6px);box-shadow:0 8px 24px rgba(0,0,0,0.12)}.cat img{width:120px;height:120px;object-fit:cover;border-radius:10px;transition:.3s}.cat img:hover{transform:scale(1.1)}.cat small{color:var(--muted)}
+
+
+    /* products */
+    .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .product{background:var(--card-bg);border-radius:12px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;transition:.3s}
+    .product:hover{transform:translateY(-6px)}
+    /* increased image size so they're visible (as you asked earlier) */
+    .product img{width:100%;height:220px;object-fit:contain;border-radius:8px;background:#fff;padding:8px}
+    .price-row{display:flex;justify-content:space-between;align-items:center}
+    .tag{background:var(--accent);color:#fff;padding:6px 8px;border-radius:8px;font-size:12px}
+
+    /* about */
+    .about{display:flex;gap:34px;align-items:center;padding:36px 48px}
+    .about img{width:320px;border-radius:18px}
+    .about p{margin-bottom:20px;} /* extra spacing for Learn More button */
+
+    /* testimonials */
+    .carousel{position:relative;padding:36px}
+    .test-grid{display:flex;gap:16px;overflow:hidden}
+    .test{background:linear-gradient(180deg,#fff,#fbfffb);padding:18px;border-radius:12px;box-shadow:var(--shadow);flex:1}
+
+    /* download app */
+    .download{background:linear-gradient(90deg,#e9fff3,#f0fff8);padding:28px;border-radius:16px;display:flex;align-items:center;gap:18px}
+
+    /* footer */
+    footer{background:#0f1110;color:#fff;padding:36px 48px;margin-top:48px}
+
+    /* cart panel */
+    #cart-panel{position:fixed;top:0;right:-420px;width:420px;height:100%;background:#fff;box-shadow:-6px 0 24px rgba(0,0,0,.12);padding:20px;transition:right .35s ease;z-index:9999;overflow:auto}
+    #cart-panel h3{margin-bottom:12px}
+    .cart-items-list{display:flex;flex-direction:column;gap:10px}
+    .cart-item-row{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:#fbfbfb}
+    .cart-item-row .meta{flex:1;margin-left:12px}
+
+    /* NEW RESPONSIVE STYLES */
+    /* Mobile-first responsive approach */
+    @media (max-width: 1200px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    @media (max-width: 992px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      .hero-cta {
+        justify-content: center;
+      }
+      
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .about {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .download {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .download .btn {
+        justify-content: center;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .topbar {
+        padding: 12px 20px;
+        flex-wrap: wrap;
+      }
+      
+      .brand img {
+        height: 36px;
+      }
+      
+      .search {
+        margin: 0 12px;
+      }
+      
+      .hero {
+        padding: 24px 20px;
+      }
+      
+      .hero-card {
+        padding: 24px;
+      }
+      
+      h1 {
+        font-size: 32px;
+      }
+      
+      .features {
+        flex-direction: column;
+        padding: 18px 20px;
+        gap: 12px;
+      }
+      
+      .section {
+        padding: 24px 20px;
+      }
+      
+      .section-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      
+      .cats {
+        justify-content: flex-start;
+      }
+      
+      .promo-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+      }
+      
+      .promo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      
+      .test-grid {
+        flex-direction: column;
+      }
+      
+      .about {
+        padding: 24px 20px;
+      }
+      
+      .about img {
+        width: 100%;
+        max-width: 320px;
+      }
+      
+      footer {
+        padding: 24px 20px;
+      }
+      
+      footer > div {
+        flex-direction: column;
+        gap: 24px;
+      }
+      
+      footer > div > div:last-child {
+        flex-direction: column;
+        gap: 20px;
+      }
+      
+      .cart-btn span:not(.cart-count) {
+        display: none;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .topbar {
+        padding: 10px 15px;
+      }
+      
+      .actions > div:first-child {
+        display: none;
+      }
+      
+      .search {
+        display: none;
+      }
+      
+      .hero-card {
+        padding: 20px;
+      }
+      
+      h1 {
+        font-size: 28px;
+      }
+      
+      .hero-cta {
+        flex-direction: column;
+      }
+      
+      .hero-image img {
+        max-width: 280px;
+      }
+      
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .cat {
+        width: 180px;
+        height: 160px;
+      }
+      
+      .cat img {
+        width: 100px;
+        height: 100px;
+      }
+      
+      #cart-panel {
+        width: 100%;
+        right: -100%;
+      }
+      
+      .download .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    
+    /* For very small devices */
+    @media (max-width: 400px) {
+      .brand > div {
+        display: none;
+      }
+      
+      .hero-card .feature {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .cart-btn {
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER (kept same look; replaced static "Cart (3)" with dynamic cart button visually same) -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.jpg" alt="logo">
+      <div>
+        <div style="font-weight:700;color:var(--green)">Delicacy</div>
+        <div style="font-size:12px;color:var(--muted)">Organic Store</div>
+      </div>
+    </div>
+
+    <div class="search">
+      <input id="search-input" placeholder="What are you looking for?">
+    </div>
+
+    <div class="actions">
+      <div style="font-size:14px;color:var(--muted)">Call: (021) 8000-555</div>
+      <!-- Cart button (functional) -->
+      <div id="cart-button" class="cart-btn" title="Open cart">
+        <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+        <span id="cart-label">Cart</span>
+        <span id="cart-count" class="cart-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-card">
+        <span class="kicker">WE ARE DELICACY</span>
+        <h1>Choose delicacy the best healthy way to life</h1>
+        <p style="color:var(--muted);max-width:520px">Healthy, fresh and organic food delivered to your home. Quality products from accredited farmers with safe farming practices.</p>
+
+        <div class="hero-cta">
+          <a class="primary btn" href="#" id="shop-now">Shop now</a>
+          <a class="ghost btn" href="#" id="explore-btn">Explore</a>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px">
+          <div class="feature"><div class="dot">🍃</div><div><div style="font-weight:700">Product from organic farm</div><small style="color:var(--muted)">Quality assured</small></div></div>
+          <div class="feature"><div class="dot">🚚</div><div><div style="font-weight:700">Free home delivery</div><small style="color:var(--muted)">Above $30</small></div></div>
+          <div class="feature"><div class="dot">⭐</div><div><div style="font-weight:700">Promotion of the week</div><small style="color:var(--muted)">Limited time</small></div></div>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="salad.jpg" alt="hero image">
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories-section">
+      <div class="section-title"><h2 style="font-family:'Poppins',sans-serif">Browse Our Hottest <span style="color:var(--green)">Categories</span></h2><a href="#" id="see-all">See all</a></div>
+
+      <div class="cats" id="cats">
+        <div class="cat" data-category="Fruits"><img src="Fruits.jpg" alt="fruits"><strong>Fruits</strong><small>12 items</small></div>
+        <div class="cat" data-category="Vegetables"><img src="Vegetables.jpg" alt="vegetables"><strong>Vegetables</strong><small>18 items</small></div>
+        <div class="cat" data-category="Drinks"><img src="Drinks.jpg" alt="drinks"><strong>Drinks</strong><small>8 items</small></div>
+        <div class="cat" data-category="Fresh Nuts"><img src="Fresh Nuts.jpg" alt="nuts"><strong>Fresh Nuts</strong><small>22 items</small></div>
+        <div class="cat" data-category="Spices"><img src="Spices.jpg" alt="spices"><strong>Spices</strong><small>10 items</small></div>
+      </div>
+
+      <div class="promo-grid" style="margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+  <div class="promo"><img src="Gardens.jpg" style="width:120px;border-radius:12px"><div><strong>Collected From Gardens</strong><div style="color:var(--muted)">Natural & fresh</div></div></div>
+  <div class="promo"><img src="Healthy meals.jpg" style="width:120px;border-radius:12px"><div><strong>Change Your Diet Plan</strong><div style="color:var(--muted)">Healthy meals</div></div></div>
+  <div class="promo"><img src="Vegetables.jpg" style="width:120px;border-radius:12px"><div><strong>Vegetable 100% Organic</strong><div style="color:var(--muted)">Buy now</div></div></div>
+</div>
+
+    </section>
+
+    <!-- PRODUCTS (16 as requested) -->
+    <section class="section" id="products-section">
+      <div class="section-title"><h2 style="font-family:'Poppins',sans-serif">Best Selling <span style="color:var(--green)">Products</span></h2></div>
+
+      <div class="products-grid" id="products-grid">
+        <!-- Product cards: ensure data-name and data-price for JS -->
+        <div class="product" data-name="Farm fresh organic fruits 250g" data-price="7.95">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="tag">Sale</span><div style="font-size:18px;color:var(--muted)">♡</div></div>
+          <img src="Farm fresh organic fruits.jpg" alt="prod">
+          <div><strong>Farm fresh organic fruits 250g</strong></div>
+          <div class="price-row"><div style="font-weight:700">$7.95</div><div><button class="btn add-btn">Add</button></div></div>
+        </div>
+
+        <div class="product" data-name="Farm fresh organic meat 1 kg" data-price="18.00">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="tag">New</span><div style="font-size:18px;color:var(--muted)">♡</div></div>
+          <img src="Farm fresh organic meat.jpg" alt="prod">
+          <div><strong>Farm fresh organic meat 1 kg</strong></div>
+          <div class="price-row"><div style="font-weight:700">$18.00</div><div><button class="btn add-btn">Add</button></div></div>
+        </div>
+
+        <div class="product" data-name="Farm fresh organic honey 500g" data-price="11.00">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="tag">Hot</span><div style="font-size:18px;color:var(--muted)">♡</div></div>
+          <img src="Farm fresh organic honey.jpg" alt="prod">
+          <div><strong>Farm fresh organic honey 500g</strong></div>
+          <div class="price-row"><div style="font-weight:700">$11.00</div><div><button class="btn add-btn">Add</button></div></div>
+        </div>
+
+        <div class="product" data-name="Full Fresh organic orange 500g" data-price="9.00">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="tag">Sale</span><div style="font-size:18px;color:var(--muted)">♡</div></div>
+          <img src="Full Fresh organic orange.jpg" alt="prod">
+          <div><strong>Full Fresh organic orange 500g</strong></div>
+          <div class="price-row"><div style="font-weight:700">$9.00</div><div><button class="btn add-btn">Add</button></div></div>
+        </div>
+
+        <div class="product" data-name="Fresh Organic Apple 1kg" data-price="5.00">
+          <img src="Fresh Organic Apple.jpg" alt="prod">
+          <div><strong>Fresh Organic Apple 1kg</strong></div>
+          <div class="price-row"><div style="font-weight:700">$5.00</div><div><button class="btn add-btn">Add</button></div></div>
+        </div>
+
+        <div class="product" data-name="Organic Bananas 1 dozen" data-price="3.20">
+          <img src="Organic Bananas 1 dozen.jpg" alt="prod">
+          <div><strong>Organic Bananas 1 dozen</strong></div>
+          <div class="price-row"><div style="font-weight:700">$3.20</div><div><button class="btn add-btn">Add</button></div></div>
+        </div>
+
+        <div class="product" data-name="Fresh Organic Milk 1L" data-price="2.80">
+          <img src="Fresh Organic Milk 1L.jpg" alt="prod">
+          <div><strong>Fresh Organic Milk 1L</strong></div>
+          <div class="price-row"><div style="font-weight:700">$2.80</div><div><button class="btn add-btn">Add</button></div></div>
+        </div>
+
+        <div class="product" data-name="Whole Wheat Bread" data-price="2.50">
+          <img src="Whole Wheat Bread.jpg" alt="prod">
+          <div><strong>Whole Wheat Bread</strong></div>
+          <div class="price-row"><div style="font-weight:700">$2.50</div><div><button class="btn add-btn">Add</button></div></div>
+        </div>
+
+        <!-- Next 8 items -->
+        <div class="product" data-name="Organic Cheese 250g" data-price="6.50">
+          <img src="Organic Cheese 250g.jpg" alt="prod">
+          <div><strong>Organic Cheese 250g</strong></div>
+          <div class="price-row"><div style="font-weight:700">$6.50</div><div><button class="btn add-btn">Add</button></div></div>
+        </div>
+
+        <div class="product" data-name="Organic Tomatoes 1kg" data-price="4.10">
+          <img src="Organic Tomatoes 1kg.jpg" alt="prod">
+          <div><strong>Organic Tomatoes 1kg</strong></div>
+          <div class="price-row"><div style="font-weight:700">$4.10</div><div><button class="btn add-btn">Add</button></div></div>
+        </div>
+
+        <div class="product" data-name="Organic Potatoes 1kg" data-price="3.70">
+          <img src="Potato.jpg" alt="prod">
+          <div><strong>Organic Potatoes 1kg</strong></div>
+          <div class="price-row"><div style="font-weight:700">$3.70</div><div><button class="btn add-btn">Add</button></div></div>
+        </div>
+
+        <div class="product" data-name="Organic Carrots 1kg" data-price="3.90">
+          <img src="Organic Carrots.jpg" alt="prod">
+          <div><strong>Organic Carrots 1kg</strong></div>
+          <div class="price-row"><div style="font-weight:700">$3.90</div><div><button class="btn add-btn">Add</button></div></div>
+        </div>
+
+        <div class="product" data-name="Fresh Strawberries 500g" data-price="6.00">
+          <img src="Fresh Strawberries.jpg" alt="prod">
+          <div><strong>Fresh Strawberries 500g</strong></div>
+          <div class="price-row"><div style="font-weight:700">$6.00</div><div><button class="btn add-btn">Add</button></div></div>
+        </div>
+
+        <div class="product" data-name="Organic Chicken 1kg" data-price="12.00">
+          <img src="Organic Chicken.jpg" alt="prod">
+          <div><strong>Organic Chicken 1kg</strong></div>
+          <div class="price-row"><div style="font-weight:700">$12.00</div><div><button class="btn add-btn">Add</button></div></div>
+        </div>
+
+        <div class="product" data-name="Fresh Organic Fish 1kg" data-price="14.50">
+          <img src="Fresh Organic Fish.jpg" alt="prod">
+          <div><strong>Fresh Organic Fish 1kg</strong></div>
+          <div class="price-row"><div style="font-weight:700">$14.50</div><div><button class="btn add-btn">Add</button></div></div>
+        </div>
+
+        <div class="product" data-name="Organic Eggs 12pcs" data-price="4.80">
+          <img src="Organic Eggs.jpg" alt="prod">
+          <div><strong>Organic Eggs 12pcs</strong></div>
+          <div class="price-row"><div style="font-weight:700">$4.80</div><div><button class="btn add-btn">Add</button></div></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" data-animate>
+      <img src="about-veg.jpg" alt="about">
+      <div>
+        <h3 style="font-family:'Poppins',sans-serif">We Believe In Working With Accredited Farmers</h3>
+        <p style="color:var(--muted);max-width:620px">Organic Fruits And Vegetables From Trusted Farmers. We ensure best farming practices and quality control so you receive fresh and healthy products every day.</p>
+        <p><a class="btn" href="#" id="learn-more">Learn More</a></p>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section carousel" data-animate>
+      <div class="section-title"><h2 style="font-family:'Poppins',sans-serif">Why Customer Love Us ?</h2></div>
+      <div class="test-grid">
+        <div class="test"><strong>"Great quality and fast delivery"</strong><p style="color:var(--muted)">I love the freshness and quality of produce. Delivery was quick too.</p><div style="margin-top:12px;font-weight:700">— Michele Smith</div></div>
+        <div class="test"><strong>"Amazing selection and prices"</strong><p style="color:var(--muted)">Great organic choices and the site is easy to use.</p><div style="margin-top:12px;font-weight:700">— Tariq Andersin</div></div>
+        <div class="test"><strong>"Highly recommended"</strong><p style="color:var(--muted)">Customer service is excellent and products are top-notch.</p><div style="margin-top:12px;font-weight:700">— Natalie Smith</div></div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="section">
+      <div class="download">
+        <div style="flex:1">
+          <h3 style="font-family:'Poppins',sans-serif">Download Delicacy Mobile App</h3>
+          <p style="color:var(--muted)">Shop quickly with our mobile app. Manage orders, track delivery and save favorites.</p>
+          <div style="margin-top:12px;display:flex;gap:10px"><a class="btn" href="#" id="app-store">App Store</a><a class="btn" href="#" id="google-play">Google Play</a></div>
+        </div>
+        <img src="app-mock.jpg" style="width:160px;border-radius:16px">
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer data-animate>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap">
+      <div>
+        <img src="logo.jpg" style="height:36px;margin-bottom:12px">
+        <p style="color:#c7d6cc;max-width:360px">Delicacy Organic Store — Fresh organic food delivered to your home. Contact: info@delicacy.com</p>
+      </div>
+      <div style="display:flex;gap:28px">
+        <div>
+          <h4>Categories</h4>
+          <ul style="list-style:none;padding:0;margin:0;color:#c7d6cc"><li>Fruits</li><li>Vegetables</li><li>Drinks</li></ul>
+        </div>
+        <div>
+          <h4>Useful Links</h4>
+          <ul style="list-style:none;padding:0;margin:0;color:#c7d6cc"><li>About</li><li>Contact</li><li>Privacy</li></ul>
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <div style="margin-top:12px;display:flex;gap:12px">
+            <a href="#" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f" style="font-size:18px;color:#fff"></i></a>
+            <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram" style="font-size:18px;color:#fff"></i></a>
+            <a href="#" target="_blank" aria-label="Twitter"><i class="fab fa-twitter" style="font-size:18px;color:#fff"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;color:#9fb9a8">© 2025 Delicacy Store</div>
+  </footer>
+
+  <!-- CART PANEL (functional) -->
+  <div id="cart-panel" aria-hidden="true">
+    <h3>Your Cart</h3>
+    <div id="cart-items" class="cart-items-list"></div>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+      <div><strong>Items:</strong> <span id="cart-total-count">0</span></div>
+      <div><strong>Total:</strong> $<span id="cart-total-price">0.00</span></div>
+    </div>
+    <div style="margin-top:18px;display:flex;gap:12px">
+      <button onclick="checkout()" class="btn">Checkout</button>
+      <button onclick="closeCart()" class="btn" style="background:#ddd;color:#111">Close</button>
+    </div>
+  </div>
+
+  <script>
+    /***********************
+     * Demo cart + UI logic
+     ***********************/
+    const cartPanel = document.getElementById('cart-panel');
+    const cartCountEl = document.getElementById('cart-count');
+    const cartLabel = document.getElementById('cart-label');
+    const cartItemsContainer = document.getElementById('cart-items');
+    const cartTotalCountEl = document.getElementById('cart-total-count');
+    const cartTotalPriceEl = document.getElementById('cart-total-price');
+
+    let cart = []; // items: {name, price}
+
+    // Open/close cart
+    document.getElementById('cart-button').addEventListener('click', () => toggleCart());
+
+    function toggleCart(open = null){
+      // if open is true, open; if false close; if null toggle
+      const currentlyOpen = cartPanel.style.right === '0px';
+      if(open === true || (open === null && !currentlyOpen)){
+        cartPanel.style.right = '0';
+        cartPanel.setAttribute('aria-hidden','false');
+      } else {
+        cartPanel.style.right = '-420px';
+        cartPanel.setAttribute('aria-hidden','true');
+      }
+    }
+    function closeCart(){ toggleCart(false); }
+
+    // Attach event handlers to Add buttons
+    function initAddButtons(){
+      const addBtns = document.querySelectorAll('.add-btn');
+      addBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const prod = e.target.closest('.product');
+          const name = prod.getAttribute('data-name') || prod.querySelector('strong').innerText;
+          const price = parseFloat(prod.getAttribute('data-price') || prod.querySelector('.price-row div').innerText.replace(/[^0-9.]/g,''));
+          addToCart({name, price});
+        });
+      });
+    }
+
+    function addToCart(item){
+      cart.push(item);
+      updateCartUI();
+      // briefly show confirmation on button
+      // (simple effect: change text then revert)
+      toggleCart(true);
+    }
+
+    function updateCartUI(){
+      cartCountEl.innerText = cart.length;
+      cartTotalCountEl.innerText = cart.length;
+      const total = cart.reduce((s, it) => s + Number(it.price), 0);
+      cartTotalPriceEl.innerText = total.toFixed(2);
+
+      // render items
+      cartItemsContainer.innerHTML = '';
+      cart.forEach((it, idx) => {
+        const row = document.createElement('div');
+        row.className = 'cart-item-row';
+        row.innerHTML = `<div style="display:flex;align-items:center">
+                            <div style="width:44px;height:44px;border-radius:6px;background:#f3f3f3;display:flex;align-items:center;justify-content:center;font-weight:700;color:#666">🛒</div>
+                            <div class="meta"><div style="font-weight:700">${escapeHtml(it.name)}</div><div style="color:#666;font-size:13px">$${Number(it.price).toFixed(2)}</div></div>
+                         </div>
+                         <div>
+                           <button style="background:#ff4d6d;color:#fff;border:none;padding:6px 8px;border-radius:6px;cursor:pointer" onclick="removeCartItem(${idx})">Remove</button>
+                         </div>`;
+        cartItemsContainer.appendChild(row);
+      });
+    }
+
+    function removeCartItem(index){
+      cart.splice(index,1);
+      updateCartUI();
+    }
+
+    function checkout(){
+      if(cart.length === 0){ alert('Your cart is empty.'); return; }
+      alert('Demo checkout — items: ' + cart.length + '\\nTotal: $' + cart.reduce((s,it)=>s+Number(it.price),0).toFixed(2));
+      // clear cart for demo
+      cart = [];
+      updateCartUI();
+      closeCart();
+    }
+
+    // Simple search filter for products
+    const searchInput = document.getElementById('search-input');
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      const products = document.querySelectorAll('.product');
+      products.forEach(p => {
+        const name = (p.getAttribute('data-name') || p.querySelector('strong')?.innerText || p.querySelector('h4')?.innerText || '').toLowerCase();
+        if(!q || name.includes(q)) p.style.display = '';
+        else p.style.display = 'none';
+      });
+    });
+
+    // Header actions: shop now scrolls to products, explore scrolls to categories
+    document.getElementById('shop-now').addEventListener('click', (e) => { e.preventDefault(); document.getElementById('products-section').scrollIntoView({behavior:'smooth'}); });
+    document.getElementById('explore-btn').addEventListener('click', (e) => { e.preventDefault(); document.getElementById('categories-section').scrollIntoView({behavior:'smooth'}); });
+    document.getElementById('see-all').addEventListener('click', (e) => { e.preventDefault(); document.getElementById('categories-section').scrollIntoView({behavior:'smooth'}); });
+
+    // Category click => filter products by category name (simple demo: match words)
+    document.querySelectorAll('.cat').forEach(cat=>{
+      cat.addEventListener('click', ()=>{
+        const cname = cat.getAttribute('data-category').toLowerCase();
+        // show products whose name contains the category word (demo heuristic)
+        document.querySelectorAll('.product').forEach(p=>{
+          const name = (p.getAttribute('data-name') || '').toLowerCase();
+          if(!cname) p.style.display = '';
+          else p.style.display = (name.includes(cname) ? '' : 'none');
+        });
+        // scroll to products
+        document.getElementById('products-section').scrollIntoView({behavior:'smooth'});
+      });
+    });
+
+    // Learn More -> scroll to about section (or open modal)
+    document.getElementById('learn-more').addEventListener('click', (e) => { e.preventDefault(); document.querySelector('.about').scrollIntoView({behavior:'smooth'}); });
+
+    // App store / google play demo links
+    document.getElementById('app-store').addEventListener('click', (e)=>{ e.preventDefault(); window.open('https://www.apple.com/app-store/','_blank'); });
+    document.getElementById('google-play').addEventListener('click', (e)=>{ e.preventDefault(); window.open('https://play.google.com','_blank'); });
+
+    // small utility to escape html in cart
+    function escapeHtml(str){ return (str+'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+    // init
+    document.addEventListener('DOMContentLoaded', () => {
+      initAddButtons();
+      updateCartUI();
+    });
+
+    // Optional: animate elements on scroll (keeps your behavior)
+    const elements = document.querySelectorAll('[data-animate]');
+    const observer = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting) entry.target.classList.add('active');
+      });
+    },{threshold:0.1});
+    elements.forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
+
+
